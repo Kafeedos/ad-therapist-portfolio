@@ -487,7 +487,7 @@
 
   if (copyButton && copyStatus) {
     copyButton.addEventListener('click', async () => {
-      const email = copyButton.dataset.copy || 'cleogenepezo@gmail.com';
+      const email = copyButton.dataset.copy || 'youradtherapist@gmail.com';
       const copied = await copyText(email);
       copyStatus.textContent = copied
         ? 'Copied! The email address is on your clipboard.'

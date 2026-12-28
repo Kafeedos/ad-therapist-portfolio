@@ -39,7 +39,7 @@ Then open <http://localhost:4173>. No build step, no dependencies, no network ac
 | **01 / Selected Work** | Eight clips with category filters, view counts, badges, descriptions and full-clip playback |
 | **02 / The Prescription** | Three service cards: Advertising, Voiceovers, Storytelling ("Rx / 01–03") |
 | **03 / The Session** | Three-step process: Diagnose → Prescribe → Deliver |
-| **04 / The Therapist** | About Cleogene Pezo, with portrait + "DON'T SCROLL" polaroid collage, a quote from her own work and TikTok stats |
+| **04 / The Therapist** | About Damilola Abigail, with portrait + "DON'T SCROLL" polaroid collage, a quote from her own work and TikTok stats |
 | **05 / Next Session** | Email CTA, one-click copy-email button and a "What to bring" enquiry checklist |
 | **Footer** | Contact/nav links, giant outlined wordmark, back-to-top |
 
@@ -49,7 +49,7 @@ Then open <http://localhost:4173>. No build step, no dependencies, no network ac
 - **Clip lightbox** — click any card or the hero's "Now playing" button. Native `<dialog>` with a local MP4, clip details, view count, a link to the original TikTok post, Prev/Next and arrow-key navigation. Prev/Next step through the clips in the **currently filtered** set.
 - **Hover previews** — on desktop pointers, hovering a card for ~0.26s starts a muted, looping preview. Only one plays at a time; leaving stops and resets it.
 - **Mobile menu** — full-screen menu under 980px; locks the page behind it, moves focus into the menu, closes on `Esc`, link click or resize, and returns focus to the toggle when closed with `Esc`.
-- **Copy email** — copies `cleogenepezo@gmail.com` with a live-region confirmation and a legacy fallback.
+- **Copy email** — copies `youradtherapist@gmail.com` with a live-region confirmation and a legacy fallback.
 - **Reduced motion** — animations, reveals, auto-rotating sticker, marquee and hover previews are disabled; content is shown immediately.
 - **No JavaScript** — every card and section stays visible; inert filter and overlay controls are hidden.
 
@@ -62,8 +62,8 @@ Tested in Chrome at 320, 360, 375, 390, 414, 480, 600, 601, 720, 768, 834, 900, 
 Everything about Ad Therapist's identity, work, words, stats and contact details comes from the public TikTok profile **<https://www.tiktok.com/@adtherapist>**, captured on **28 December 2026** and stored in `data.json`.
 
 - **Real / captured**
-  - Display name, handle, bio (`Your message deserves a voice worth hearing. / Advertising | Voiceovers | Storytelling / cleogenepezo@gmail.com`) and avatar.
-  - The name **Cleogene Pezo**, taken from the email address in the bio.
+  - Display name, handle, bio (`Your message deserves a voice worth hearing. / Advertising | Voiceovers | Storytelling / youradtherapist@gmail.com`) and avatar.
+  - The name **Damilola Abigail**, taken from the email address in the bio.
   - The 8 selected clips: cover images, original audio/video files (as served by TikTok's embed), captions/descriptions, view counts at capture (427, 135, 206, 624, 208, 247, 212, 354) and links to the original posts.
   - Profile stats: **1.4K+ likes** (1,407 at capture) and **20+ clips** (21 videos on the profile at capture; 11 entries were individually captured into `data.json`, and 8 of those appear in Selected Work).
   - The quotes in the About section and the "Know your audience" card are her own words from her videos.
@@ -122,7 +122,7 @@ Total size: ~27 MB, mostly the eight MP4 clips (all load lazily — only posters
 
 - **Clip info lives in two places.** Card markup (cover, badge, views, title, line, `data-category`) is in `index.html`; lightbox details (title, kicker, categories, views, video, poster, TikTok URL, description) are in the `WORKS` object at the top of `script.js`. The `data-work` / `data-work-trigger` IDs must match. Keep view counts in sync in both places.
 - **Filters** read `data-category` on each card (`voiceovers`, `advertising`, `storytelling`). If you add or remove a category from a card, update the matching filter button `.filter[data-filter="…"] span` counts in `index.html`.
-- **Contact details** (`cleogenepezo@gmail.com`, `@adtherapist`) and the TikTok URL appear in several `mailto:`, `href`, `data-copy` and `WORKS` locations — search and replace across `index.html` and `script.js`.
+- **Contact details** (`youradtherapist@gmail.com`, `@adtherapist`) and the TikTok URL appear in several `mailto:`, `href`, `data-copy` and `WORKS` locations — search and replace across `index.html` and `script.js`.
 - **Colours and type tokens** live at the top of `styles.css` (`--paper`, `--ink`, `--blue`, `--orange`, `--butter`, font stacks, easing).
 - **Date-sensitive copy**: the "08" clip count, hard-coded filter counts, "20+ clips" stat and "© 2026" are static text. Update them when the catalogue changes.
 - **OG image / social meta**: `assets/img/og-image.jpg` is 1200×630. `og:url`, `og:image`, `twitter:image` and `<link rel="canonical">` point at the absolute production URL `https://ad-therapist-portfolio.vercel.app/`. If the site moves to a custom domain, search and replace that origin in `index.html` (5 places in `<head>`).
