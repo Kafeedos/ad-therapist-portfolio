@@ -6,11 +6,20 @@ A hand-built, no-build portfolio site for **Ad Therapist** (`@adtherapist` on Ti
 
 ---
 
-## Open it
+## Live site
+
+**<https://ad-therapist-portfolio.vercel.app>**
+
+- GitHub repo: <https://github.com/Kafeedos/ad-therapist-portfolio> (public, `main`)
+- Vercel project: <https://vercel.com/fidzs-projects/ad-therapist-portfolio>
+
+Every push to `main` on GitHub triggers a new production deployment on Vercel automatically (no build step, static files served from the repo root).
+
+### Open it locally
 
 **Option 1 — double-click `index.html`.** Everything (fonts, images, clips, scripts) is local and relative, and the page was tested opening directly from disk in Chrome.
 
-**Option 2 — serve it locally** (recommended, and closest to production):
+**Option 2 — serve it locally** (closest to production):
 
 ```powershell
 cd C:\Users\Fidz\Projects\ad-therapist-portfolio
@@ -116,13 +125,17 @@ Total size: ~27 MB, mostly the eight MP4 clips (all load lazily — only posters
 - **Contact details** (`cleogenepezo@gmail.com`, `@adtherapist`) and the TikTok URL appear in several `mailto:`, `href`, `data-copy` and `WORKS` locations — search and replace across `index.html` and `script.js`.
 - **Colours and type tokens** live at the top of `styles.css` (`--paper`, `--ink`, `--blue`, `--orange`, `--butter`, font stacks, easing).
 - **Date-sensitive copy**: the "08" clip count, hard-coded filter counts, "20+ clips" stat and "© 2026" are static text. Update them when the catalogue changes.
-- **OG image**: `assets/img/og-image.jpg` is 1200×630. The `og:image` meta tag is a relative path so the site works in any folder; before publishing, make it an absolute URL (and add `og:url` / `<link rel="canonical">`) so social platforms can fetch it reliably.
+- **OG image / social meta**: `assets/img/og-image.jpg` is 1200×630. `og:url`, `og:image`, `twitter:image` and `<link rel="canonical">` point at the absolute production URL `https://ad-therapist-portfolio.vercel.app/`. If the site moves to a custom domain, search and replace that origin in `index.html` (5 places in `<head>`).
 
 ---
 
 ## Deploying
 
-It is a static folder — drop it on GitHub Pages, Netlify, Cloudflare Pages, Vercel or any web server. No build command; publish directory is this folder (`index.html` at the root). HTTPS is recommended so the Clipboard API path is used (the `execCommand` fallback still works on `file://` and plain HTTP).
+Already deployed: **GitHub → Vercel** (Vercel GitHub App installed on the `Kafeedos/ad-therapist-portfolio` repo only).
+
+- **To update the site**: commit and `git push` to `main`. Vercel builds and promotes the new deployment in a few seconds.
+- **To deploy elsewhere**: it is a plain static folder — GitHub Pages, Netlify, Cloudflare Pages or any web server works. No build command; publish directory is the repo root (`index.html` at the root). HTTPS is recommended so the Clipboard API path is used (the `execCommand` fallback still works on `file://` and plain HTTP).
+- **Custom domain**: add it in Vercel under the project's Domains settings, then update the absolute URLs in `index.html` as noted above.
 
 ---
 
